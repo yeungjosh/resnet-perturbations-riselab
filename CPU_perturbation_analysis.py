@@ -58,16 +58,16 @@ def sp(image, amount):
       out = np.copy(image)
       # Salt mode
       num_salt = np.ceil(amount * image.size * s_vs_p)
-      idx = np.random.choice(range(224*224), np.int(num_salt), False)
+      idx = np.random.choice(range(224*224), int(num_salt), False)
       out = out.reshape(image.size, -1)
       out[idx] = 1.0
       out = out.reshape(224,224)
       
       # Pepper mode
       num_pepper = np.ceil(amount * image.size * (1. - s_vs_p))
-      idx = np.random.choice(range(224*224), np.int(num_pepper), False)
+      idx = np.random.choice(range(224*224), int(num_pepper), False)
       out = out.reshape(image.size, -1)
-      out[idx] = 1.0
+      out[idx] = 0.0
       out = out.reshape(224,224)
       return out
   
