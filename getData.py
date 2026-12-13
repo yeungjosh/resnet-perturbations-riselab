@@ -5,7 +5,20 @@ import torch.nn.functional as F
 import torch.optim as optim
 from torchvision import datasets, transforms
 from torch.autograd import Variable
-def getData(name='cifar10', train_bs=128, test_bs=1000):    
+SUPPORTED_DATASETS = ('svhn', 'mnist', 'emnist', 'cifar10', 'cifar100', 'tinyimagenet')
+
+
+def getData(name='cifar10', train_bs=128, test_bs=1000):
+    """Return (train_loader, test_loader) for the named dataset.
+
+    name must be one of SUPPORTED_DATASETS. Datasets are read from / downloaded
+    to '../data' (tinyimagenet must already be extracted to
+    '../data/tiny-imagenet-200'). Raises ValueError for any other name instead
+    of failing later with an UnboundLocalError.
+    """
+    if name not in SUPPORTED_DATASETS:
+        raise ValueError("Unknown dataset %r; expected one of %s"
+                         % (name, ', '.join(SUPPORTED_DATASETS)))
     if name == 'svhn':
         train_loader = torch.utils.data.DataLoader(
     datasets.SVHN('../data', split='extra', download=True,
