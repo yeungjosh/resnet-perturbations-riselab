@@ -152,14 +152,14 @@ def resnet1202():
 if __name__ == "__main__":
     
     parser = argparse.ArgumentParser()
-    parser.add_argument("--weight_decay", help="set weight decay")
-    parser.add_argument("--learning_rate", help="set learning_rate")
+    parser.add_argument("--weight_decay", type=float, help="set weight decay")
+    parser.add_argument("--learning_rate", type=float, help="set learning_rate")
     parser.add_argument("--dataset", help="set dataset")
     # parser.add_argument("--lr_step_size", help="set lr_step_size")
     # parser.add_argument("--momentum", help="set momentum")
-    parser.add_argument("--epochs", help="set epochs")
+    parser.add_argument("--epochs", type=int, help="set epochs")
     parser.add_argument("--optimizer", help="set optimizer")
-    parser.add_argument("--l2_lambda", help="set lambda for l2")
+    parser.add_argument("--l2_lambda", type=float, help="set lambda for l2")
 
     args = parser.parse_args()
 
@@ -214,7 +214,7 @@ if __name__ == "__main__":
         if args.learning_rate:
             print("learning_rate: ",args.learning_rate)
             learning_rate=(args.learning_rate)
-        optimizer = optim.Adam(model.parameters(), weight_decay=weight_decay)
+        optimizer = optim.Adam(model.parameters(), lr=learning_rate, weight_decay=weight_decay)
 
     if args.optimizer == 'adahessian':
         optimizer = adahessian.image_classification.optim_adahessian.Adahessian(model.parameters())
